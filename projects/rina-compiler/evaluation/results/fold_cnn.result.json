@@ -1,0 +1,57 @@
+{
+  "check": "fold_cnn",
+  "variant": "base",
+  "n_samples": 16,
+  "optimize": false,
+  "factors": [
+    2,
+    4,
+    16
+  ],
+  "image": [
+    6,
+    6,
+    1
+  ],
+  "conv": {
+    "cout": 3,
+    "k": [
+      3,
+      3
+    ],
+    "s": [
+      1,
+      1
+    ]
+  },
+  "pool": {
+    "p": [
+      2,
+      2
+    ],
+    "s": [
+      1,
+      1
+    ]
+  },
+  "exact_spatial": 1.0,
+  "per_factor": {
+    "2": {
+      "exact": 1.0,
+      "max_abs_err": 0.0,
+      "fold_invariant": true
+    },
+    "4": {
+      "exact": 1.0,
+      "max_abs_err": 0.0,
+      "fold_invariant": true
+    },
+    "16": {
+      "exact": 1.0,
+      "max_abs_err": 0.0,
+      "fold_invariant": true
+    }
+  },
+  "gates": "bit-exact vs loop-nest reference AND fold-invariance",
+  "emitter": "optimisation.network_op.emit_folded_opnet (OpPlan)"
+}

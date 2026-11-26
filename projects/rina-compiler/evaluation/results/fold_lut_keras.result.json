@@ -1,0 +1,43 @@
+{
+  "check": "fold_cnn_keras",
+  "bench": "lut_digits",
+  "model": "lut_digits.keras",
+  "n_samples": 256,
+  "optimize": false,
+  "factors": [
+    2,
+    4,
+    36
+  ],
+  "spatial": {
+    "exact_match_rate": 1.0,
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "argmax_agreement": 1.0
+  },
+  "per_factor": {
+    "2": {
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0,
+      "fold_invariant": true
+    },
+    "4": {
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0,
+      "fold_invariant": true
+    },
+    "36": {
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0,
+      "fold_invariant": true
+    }
+  },
+  "gates": "bit-exact vs Keras AND fold-invariance",
+  "emitter": "optimisation.network_op.emit_folded_opnet (OpPlan)"
+}

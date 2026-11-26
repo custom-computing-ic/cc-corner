@@ -1,0 +1,35 @@
+{
+  "check": "fold_cnn_keras_da",
+  "bench": "cnn_ops",
+  "model": "cnn_ops.keras",
+  "n_samples": 256,
+  "optimize": true,
+  "factors": [
+    4,
+    64
+  ],
+  "spatial": {
+    "exact_match_rate": 1.0,
+    "max_abs_err": 0.0,
+    "mean_abs_err": 0.0,
+    "argmax_agreement": 1.0
+  },
+  "per_factor": {
+    "4": {
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0,
+      "fold_invariant": true
+    },
+    "64": {
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0,
+      "fold_invariant": true
+    }
+  },
+  "gates": "bit-exact vs Keras AND fold-invariance",
+  "emitter": "optimisation.network_op.emit_folded_opnet (OpPlan)"
+}

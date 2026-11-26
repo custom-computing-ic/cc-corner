@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rinas"
+version = "0.1.0"
+description = "RINA — Reuse-Invariant Neural Accelerator: an ML-to-FPGA compiler built on the Graphite IR framework"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Arunima Singh" },
+]
+keywords = ["ir", "compiler", "ml", "fpga", "heterograph", "dais", "da4ml", "jedi-linear"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Compilers",
+]
+
+# Note: `heterograph` itself is conda-only (needs graph-tool). See README.
+dependencies = [
+    "pydantic>=2.0",
+    "graphite-ir",   # the IR framework: GraphSchema, GraphProcessor, contracts
+    "loom-workflow", # Task/Pipeline orchestration
+]
+
+[project.optional-dependencies]
+keras = [
+    "tensorflow>=2.16",
+    "keras>=3.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+]
+all = [
+    "tensorflow>=2.16",
+    "keras>=3.0",
+    "pytest>=8.0",
+]
+
+[project.urls]
+"Homepage"      = "https://github.com/custom-computing-ic/MSc26-Arunima-Singh"
+"Repository"    = "https://github.com/custom-computing-ic/MSc26-Arunima-Singh"
+"Heterograph"   = "https://github.com/custom-computing-ic/heterograph"
+"da4ml/DAIS"    = "https://github.com/calad0i/da4ml"
+"JEDI-linear"   = "https://github.com/calad0i/JEDI-linear"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["compiler_pipeline", "rina_cli"]
+# Package layout, grouped by compiler stage (see each package's role below).
+packages = [
+    "ir",            # IR framework + the NN/Op/Arch/RTL IRs + graph import
+    "lower",         # inter-IR lowerings (nn->op, op->arch, arch->rtl)
+    "optimisation",  # folding + scheduling pipeline (Op-IR temporal optimisations)
+    "emit",          # Verilog + ALIR emit bridge
+    "preservation",  # cross-IR preservation invariants
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-ra -q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]

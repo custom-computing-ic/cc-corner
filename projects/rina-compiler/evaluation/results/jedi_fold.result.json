@@ -1,0 +1,9 @@
+{
+  "n_samples": 256,
+  "emitter": "fold_network.emit_folded_network (shipped, via emit_rtl --fold)",
+  "fold_invariant_P8_eq_P2": true,
+  "exact_match_rate": 1.0,
+  "max_abs_err": 0.0,
+  "mean_abs_err": 0.0,
+  "argmax_agreement": 1.0
+}

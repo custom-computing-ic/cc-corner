@@ -1,0 +1,169 @@
+{
+  "model": "3feat-perminv_p8_epoch=1087-acc=66.97%-val_acc=66.60%-EBOPs=170586.keras",
+  "n_particles": 8,
+  "n_features": 3,
+  "nodes": [
+    {
+      "name": "input_layer",
+      "class": "InputLayer",
+      "inbound": [],
+      "out_shape": [
+        8,
+        3
+      ],
+      "op": "input"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "input_layer"
+      ],
+      "out_shape": [
+        8,
+        64
+      ],
+      "in": 3,
+      "out": 64,
+      "relu": true,
+      "op": "embedding"
+    },
+    {
+      "name": "q_sum",
+      "class": "QSum",
+      "inbound": [
+        "q_einsum_dense_batchnorm"
+      ],
+      "out_shape": [
+        1,
+        64
+      ],
+      "op": "sumpool"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_1",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm"
+      ],
+      "out_shape": [
+        8,
+        64
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "embedding"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_2",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_sum"
+      ],
+      "out_shape": [
+        1,
+        64
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_add",
+      "class": "QAdd",
+      "inbound": [
+        "q_einsum_dense_batchnorm_1",
+        "q_einsum_dense_batchnorm_2"
+      ],
+      "out_shape": [
+        8,
+        64
+      ],
+      "op": "add"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_3",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_add"
+      ],
+      "out_shape": [
+        8,
+        64
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "embedding"
+    },
+    {
+      "name": "q_sum_1",
+      "class": "QSum",
+      "inbound": [
+        "q_einsum_dense_batchnorm_3"
+      ],
+      "out_shape": [
+        64
+      ],
+      "op": "sumpool"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_4",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_sum_1"
+      ],
+      "out_shape": [
+        64
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_5",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm_4"
+      ],
+      "out_shape": [
+        32
+      ],
+      "in": 64,
+      "out": 32,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_6",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm_5"
+      ],
+      "out_shape": [
+        16
+      ],
+      "in": 32,
+      "out": 16,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_7",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm_6"
+      ],
+      "out_shape": [
+        5
+      ],
+      "in": 16,
+      "out": 5,
+      "relu": false,
+      "op": "dense"
+    }
+  ]
+}

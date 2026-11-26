@@ -1,0 +1,10 @@
+{
+  "variant": "transformer",
+  "n_samples": 32,
+  "factors": [
+    1,
+    4
+  ],
+  "fold_invariant": true,
+  "emitter": "fold.network_op.emit_folded_opnet (OpPlan)"
+}

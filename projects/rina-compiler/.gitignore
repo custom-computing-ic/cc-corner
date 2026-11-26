@@ -1,0 +1,35 @@
+# Python caches, virtual environments, and packaging outputs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local logs, profiling output, and generated simulator/build files
+*.log
+*.prof
+*.vcd
+*.fst
+*.o
+*.a
+*.so
+obj_dir/
+
+# Generated compiler, synthesis, and simulation output. The transformer
+# graph directories are small, required input fixtures, so retain them.
+bench/**/out/*
+!bench/transformer_jsc/out/graph/
+!bench/transformer_jsc/out/graph_linformer/
+tests/fixtures/out/

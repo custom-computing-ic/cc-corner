@@ -1,0 +1,236 @@
+{
+  "model": "lut_digits.keras",
+  "input_shape": [
+    8,
+    8,
+    1
+  ],
+  "nodes": [
+    {
+      "name": "digit",
+      "class": "InputLayer",
+      "inbound": [],
+      "out_shape": [
+        8,
+        8,
+        1
+      ],
+      "op": "input"
+    },
+    {
+      "name": "conv1",
+      "class": "QConv2D",
+      "inbound": [
+        "digit"
+      ],
+      "out_shape": [
+        6,
+        6,
+        4
+      ],
+      "iq_kif": [
+        1,
+        1,
+        5
+      ],
+      "op": "conv",
+      "in": 9,
+      "out": 4,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "valid",
+      "in_spatial": [
+        8,
+        8,
+        1
+      ],
+      "relu": false
+    },
+    {
+      "name": "act1",
+      "class": "QUnaryFunctionLUT",
+      "inbound": [
+        "conv1"
+      ],
+      "out_shape": [
+        6,
+        6,
+        4
+      ],
+      "iq_kif": [
+        1,
+        3,
+        6
+      ],
+      "op": "lut",
+      "fn": "tanh",
+      "iq_round": "RND",
+      "iq_overflow": "WRAP",
+      "oq_kif": [
+        1,
+        2,
+        5
+      ],
+      "oq_round": "RND",
+      "oq_overflow": "SAT_SYM"
+    },
+    {
+      "name": "pool",
+      "class": "QMaxPooling2D",
+      "inbound": [
+        "act1"
+      ],
+      "out_shape": [
+        3,
+        3,
+        4
+      ],
+      "iq_kif": [
+        1,
+        1,
+        4
+      ],
+      "op": "maxpool",
+      "pool_size": [
+        2,
+        2
+      ],
+      "strides": [
+        2,
+        2
+      ],
+      "padding": "valid",
+      "in_spatial": [
+        6,
+        6,
+        4
+      ]
+    },
+    {
+      "name": "flat",
+      "class": "Flatten",
+      "inbound": [
+        "pool"
+      ],
+      "out_shape": [
+        36
+      ],
+      "op": "flatten"
+    },
+    {
+      "name": "fc",
+      "class": "QDense",
+      "inbound": [
+        "flat"
+      ],
+      "out_shape": [
+        8
+      ],
+      "iq_kif": [
+        1,
+        1,
+        3
+      ],
+      "op": "dense",
+      "in": 36,
+      "out": 8,
+      "relu": false
+    },
+    {
+      "name": "act2",
+      "class": "QUnaryFunctionLUT",
+      "inbound": [
+        "fc"
+      ],
+      "out_shape": [
+        8
+      ],
+      "iq_kif": [
+        1,
+        4,
+        5
+      ],
+      "op": "lut",
+      "fn": "sigmoid",
+      "iq_round": "RND",
+      "iq_overflow": "WRAP",
+      "oq_kif": [
+        1,
+        2,
+        6
+      ],
+      "oq_round": "RND",
+      "oq_overflow": "SAT_SYM"
+    },
+    {
+      "name": "head",
+      "class": "QDense",
+      "inbound": [
+        "act2"
+      ],
+      "out_shape": [
+        10
+      ],
+      "iq_kif": [
+        1,
+        1,
+        3
+      ],
+      "op": "dense",
+      "in": 8,
+      "out": 10,
+      "relu": false
+    },
+    {
+      "name": "sm",
+      "class": "QSoftmax",
+      "inbound": [
+        "head"
+      ],
+      "out_shape": [
+        10
+      ],
+      "op": "softmax",
+      "axes": [
+        1
+      ],
+      "stable": true,
+      "input_scaler": 1.0,
+      "exp_iq_kif": [
+        1,
+        3,
+        5
+      ],
+      "exp_iq_round": "RND",
+      "exp_iq_overflow": "WRAP",
+      "exp_oq_kif": [
+        0,
+        1,
+        6
+      ],
+      "exp_oq_round": "RND_CONV",
+      "exp_oq_overflow": "SAT",
+      "inv_iq_kif": [
+        1,
+        3,
+        4
+      ],
+      "inv_iq_round": "RND",
+      "inv_iq_overflow": "WRAP",
+      "inv_oq_kif": [
+        0,
+        2,
+        3
+      ],
+      "inv_oq_round": "RND_CONV",
+      "inv_oq_overflow": "SAT",
+      "epsilon": 1e-07
+    }
+  ]
+}

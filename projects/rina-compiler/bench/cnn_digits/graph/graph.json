@@ -1,0 +1,153 @@
+{
+  "model": "cnn_digits.keras",
+  "input_shape": [
+    8,
+    8,
+    1
+  ],
+  "nodes": [
+    {
+      "name": "digit",
+      "class": "InputLayer",
+      "inbound": [],
+      "out_shape": [
+        8,
+        8,
+        1
+      ],
+      "op": "input"
+    },
+    {
+      "name": "conv1",
+      "class": "QConv2D",
+      "inbound": [
+        "digit"
+      ],
+      "out_shape": [
+        6,
+        6,
+        4
+      ],
+      "iq_kif": [
+        1,
+        1,
+        5
+      ],
+      "op": "conv",
+      "in": 9,
+      "out": 4,
+      "kernel_size": [
+        3,
+        3
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "valid",
+      "in_spatial": [
+        8,
+        8,
+        1
+      ],
+      "relu": true
+    },
+    {
+      "name": "pool",
+      "class": "QMaxPooling2D",
+      "inbound": [
+        "conv1"
+      ],
+      "out_shape": [
+        3,
+        3,
+        4
+      ],
+      "iq_kif": [
+        1,
+        3,
+        5
+      ],
+      "op": "maxpool",
+      "pool_size": [
+        2,
+        2
+      ],
+      "strides": [
+        2,
+        2
+      ],
+      "padding": "valid",
+      "in_spatial": [
+        6,
+        6,
+        4
+      ]
+    },
+    {
+      "name": "conv2",
+      "class": "QConv2D",
+      "inbound": [
+        "pool"
+      ],
+      "out_shape": [
+        2,
+        2,
+        8
+      ],
+      "iq_kif": [
+        1,
+        3,
+        4
+      ],
+      "op": "conv",
+      "in": 16,
+      "out": 8,
+      "kernel_size": [
+        2,
+        2
+      ],
+      "strides": [
+        1,
+        1
+      ],
+      "padding": "valid",
+      "in_spatial": [
+        3,
+        3,
+        4
+      ],
+      "relu": true
+    },
+    {
+      "name": "flat",
+      "class": "Flatten",
+      "inbound": [
+        "conv2"
+      ],
+      "out_shape": [
+        32
+      ],
+      "op": "flatten"
+    },
+    {
+      "name": "head",
+      "class": "QDense",
+      "inbound": [
+        "flat"
+      ],
+      "out_shape": [
+        10
+      ],
+      "iq_kif": [
+        1,
+        4,
+        4
+      ],
+      "op": "dense",
+      "in": 32,
+      "out": 10,
+      "relu": false
+    }
+  ]
+}

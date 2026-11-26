@@ -1,0 +1,41 @@
+{
+  "model": "jedi_p16x16f",
+  "emit": "pipeline emit-spec (factor 1, multiplier path)",
+  "sim": {
+    "check": "fold_network_keras_p16",
+    "verdict": "PASS",
+    "seconds": 1941.0,
+    "detail": {
+      "n_samples": 256,
+      "emitter": "fold_network.emit_folded_network (shipped, via emit_rtl --fold)",
+      "fold_invariant_P16_eq_P2": true,
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0
+    },
+    "log_tail": [
+      "running 1 check(s)  [heterograph=python  alkaid=ok]",
+      "",
+      "  fold_network_keras_p16 (heterograph) ...",
+      "  fold_network_keras_p16 PASS     sample 2: ours=[4.0664, 0.6606, -1.5098, -3.4595, 2.4258]  gold=[4.0664, 0.660",
+      "",
+      "== 1 passed, 0 failed, 0 skipped (1 total) ==  logs -> evaluation/results/"
+    ]
+  },
+  "synth": {
+    "lut4": 6660,
+    "ccu2c": 10899,
+    "comb_equiv": 28458,
+    "dsp": 431,
+    "ff": 138,
+    "comb_pct_ecp5_85": 34.0,
+    "dsp_pct_ecp5_85": 276.3,
+    "emit_mode": "spec",
+    "top": "folded_jedi",
+    "segments": null,
+    "emit_seconds": 12.9,
+    "synth_seconds": 5001.4,
+    "metric_note": "comb-equiv = LUT4 + 2*CCU2C is the PRE-packing metric; packed TRELLIS_COMB is larger (see bench/fpga_fit.py)"
+  }
+}

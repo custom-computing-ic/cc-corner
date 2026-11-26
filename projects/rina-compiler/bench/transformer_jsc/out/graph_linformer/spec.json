@@ -1,0 +1,85 @@
+{
+  "dims": {
+    "S": 16,
+    "F": 16,
+    "D": 8,
+    "FFN": 16,
+    "CLASSES": 5
+  },
+  "layers": {
+    "embed": {
+      "kernel_shape": [
+        16,
+        8
+      ],
+      "has_bias": true
+    },
+    "ffn1": {
+      "kernel_shape": [
+        8,
+        16
+      ],
+      "has_bias": true
+    },
+    "ffn2": {
+      "kernel_shape": [
+        16,
+        8
+      ],
+      "has_bias": true
+    },
+    "head": {
+      "kernel_shape": [
+        8,
+        5
+      ],
+      "has_bias": true
+    },
+    "mha_q": {
+      "kernel_shape": [
+        8,
+        1,
+        8
+      ],
+      "has_bias": true
+    },
+    "mha_k": {
+      "kernel_shape": [
+        8,
+        1,
+        8
+      ],
+      "has_bias": false
+    },
+    "mha_v": {
+      "kernel_shape": [
+        8,
+        1,
+        8
+      ],
+      "has_bias": true
+    },
+    "mha_o": {
+      "kernel_shape": [
+        1,
+        8,
+        8
+      ],
+      "has_bias": true
+    },
+    "mha_ek": {
+      "kernel_shape": [
+        16,
+        4
+      ],
+      "has_bias": false
+    },
+    "mha_ev": {
+      "kernel_shape": [
+        16,
+        4
+      ],
+      "has_bias": false
+    }
+  }
+}

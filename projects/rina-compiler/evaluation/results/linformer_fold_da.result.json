@@ -1,0 +1,12 @@
+{
+  "variant": "linformer",
+  "n_samples": 32,
+  "factors": [
+    1,
+    4
+  ],
+  "optimize": true,
+  "fold_invariant": true,
+  "emitter": "fold.network_op.emit_folded_opnet (OpPlan, optimize=True)",
+  "da_equivalent_vs_multiplier": true
+}

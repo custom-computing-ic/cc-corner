@@ -1,0 +1,20 @@
+name: rina-compiler
+channels:
+  - conda-forge
+  - ckiddo74
+dependencies:
+  - python=3.12
+  - ckiddo74::heterograph=2.0   
+  - pytest
+  - verilator=5.032
+  - unic-cass::symbiyosys=0.62_0_g1617168=20261123_094721_py312
+  - unic-cass::yosys=0.62_0_g7326bb7d6=20261122_225830_py312
+  - pip
+  - pip:
+      - tensorflow==2.21.0
+      - keras==3.15.1
+      - hgq2==0.2.0
+      - alkaid==0.7.1
+      - loom-workflow==0.9.0
+      - graphite-ir==0.2.0
+      - -e .

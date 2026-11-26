@@ -1,0 +1,39 @@
+{
+  "model": "linformer",
+  "emit": "pipeline emit-alkaid (factor 1, multiplier path)",
+  "sim": {
+    "check": "fold_linformer",
+    "verdict": "PASS",
+    "seconds": 99.4,
+    "detail": {},
+    "log_tail": [
+      "running 1 check(s)  [heterograph=python  alkaid=ok]",
+      "",
+      "  fold_linformer         (heterograph) ...",
+      "  fold_linformer         PASS   FOLDED TRANSFORMER: PASS",
+      "",
+      "== 1 passed, 0 failed, 0 skipped (1 total) ==  logs -> evaluation/results/"
+    ]
+  },
+  "synth": {
+    "lut4": 216765,
+    "ccu2c": 54583,
+    "comb_equiv": 325931,
+    "dsp": 7950,
+    "ff": 3489,
+    "comb_pct_ecp5_85": 389.7,
+    "dsp_pct_ecp5_85": 5096.2,
+    "emit_mode": "alkaid",
+    "top": "folded_opnet",
+    "segments": [
+      "g0s0a",
+      "g0s0b",
+      "g1s0",
+      "g2s0",
+      "g3s0"
+    ],
+    "emit_seconds": 5.5,
+    "synth_seconds": 44709.9,
+    "metric_note": "comb-equiv = LUT4 + 2*CCU2C is the PRE-packing metric; packed TRELLIS_COMB is larger (see bench/fpga_fit.py)"
+  }
+}

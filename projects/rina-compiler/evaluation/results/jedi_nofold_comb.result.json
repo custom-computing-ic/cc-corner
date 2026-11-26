@@ -1,0 +1,27 @@
+{
+  "n_samples": 8192,
+  "seed": 314,
+  "results": [
+    {
+      "pair": "B alkaid-comb vs A keras",
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0
+    },
+    {
+      "pair": "C graphite   vs A keras",
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0
+    },
+    {
+      "pair": "C graphite   vs B alkaid",
+      "exact_match_rate": 1.0,
+      "max_abs_err": 0.0,
+      "mean_abs_err": 0.0,
+      "argmax_agreement": 1.0
+    }
+  ]
+}

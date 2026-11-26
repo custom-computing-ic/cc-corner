@@ -1,0 +1,33 @@
+{
+  "model": "jedi_p8x3f",
+  "emit": "pipeline emit-spec (factor 1, multiplier path)",
+  "sim": {
+    "check": "fold_network_keras",
+    "verdict": "PASS",
+    "seconds": 290.7,
+    "detail": {},
+    "log_tail": [
+      "running 1 check(s)  [heterograph=python  alkaid=ok]",
+      "",
+      "  fold_network_keras     (heterograph) ...",
+      "  fold_network_keras     PASS     sample 2: ours=[2.0024, 0.6758, 0.3096, 1.8296, -6.9531]  gold=[2.0024, 0.6758",
+      "",
+      "== 1 passed, 0 failed, 0 skipped (1 total) ==  logs -> evaluation/results/"
+    ]
+  },
+  "synth": {
+    "lut4": 79677,
+    "ccu2c": 94208,
+    "comb_equiv": 268093,
+    "dsp": 2546,
+    "ff": 1214,
+    "comb_pct_ecp5_85": 320.5,
+    "dsp_pct_ecp5_85": 1632.1,
+    "emit_mode": "spec",
+    "top": "folded_jedi",
+    "segments": null,
+    "emit_seconds": 11.4,
+    "synth_seconds": 50616.7,
+    "metric_note": "comb-equiv = LUT4 + 2*CCU2C is the PRE-packing metric; packed TRELLIS_COMB is larger (see bench/fpga_fit.py)"
+  }
+}

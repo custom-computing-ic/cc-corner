@@ -1,0 +1,226 @@
+{
+  "model": "16feat-perminv_p16_epoch=1795-acc=78.62%-val_acc=78.27%-EBOPs=116699.keras",
+  "n_particles": 16,
+  "n_features": 16,
+  "nodes": [
+    {
+      "name": "input_layer",
+      "class": "InputLayer",
+      "inbound": [],
+      "out_shape": [
+        16,
+        16
+      ],
+      "op": "input"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "input_layer"
+      ],
+      "out_shape": [
+        16,
+        64
+      ],
+      "iq_kif": [
+        1,
+        12,
+        7
+      ],
+      "in": 16,
+      "out": 64,
+      "relu": true,
+      "op": "embedding"
+    },
+    {
+      "name": "q_sum",
+      "class": "QSum",
+      "inbound": [
+        "q_einsum_dense_batchnorm"
+      ],
+      "out_shape": [
+        1,
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        5
+      ],
+      "op": "sumpool",
+      "scale": 0.0625
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_1",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm"
+      ],
+      "out_shape": [
+        16,
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        4
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "embedding"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_2",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_sum"
+      ],
+      "out_shape": [
+        1,
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        7
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_add",
+      "class": "QAdd",
+      "inbound": [
+        "q_einsum_dense_batchnorm_1",
+        "q_einsum_dense_batchnorm_2"
+      ],
+      "out_shape": [
+        16,
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        5
+      ],
+      "op": "add"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_3",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_add"
+      ],
+      "out_shape": [
+        16,
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        3
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "embedding"
+    },
+    {
+      "name": "q_sum_1",
+      "class": "QSum",
+      "inbound": [
+        "q_einsum_dense_batchnorm_3"
+      ],
+      "out_shape": [
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        4
+      ],
+      "op": "sumpool",
+      "scale": 0.0625
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_4",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_sum_1"
+      ],
+      "out_shape": [
+        64
+      ],
+      "iq_kif": [
+        0,
+        12,
+        5
+      ],
+      "in": 64,
+      "out": 64,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_5",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm_4"
+      ],
+      "out_shape": [
+        32
+      ],
+      "iq_kif": [
+        0,
+        6,
+        3
+      ],
+      "in": 64,
+      "out": 32,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_6",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm_5"
+      ],
+      "out_shape": [
+        16
+      ],
+      "iq_kif": [
+        0,
+        6,
+        5
+      ],
+      "in": 32,
+      "out": 16,
+      "relu": true,
+      "op": "dense"
+    },
+    {
+      "name": "q_einsum_dense_batchnorm_7",
+      "class": "QEinsumDenseBatchnorm",
+      "inbound": [
+        "q_einsum_dense_batchnorm_6"
+      ],
+      "out_shape": [
+        5
+      ],
+      "iq_kif": [
+        0,
+        4,
+        5
+      ],
+      "in": 16,
+      "out": 5,
+      "relu": false,
+      "op": "dense"
+    }
+  ]
+}

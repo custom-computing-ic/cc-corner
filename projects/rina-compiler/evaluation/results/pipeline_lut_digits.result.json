@@ -1,0 +1,78 @@
+{
+  "model": "lut_digits",
+  "emit": "pipeline emit-alkaid (factor 1, multiplier path)",
+  "sim": {
+    "check": "fold_lut_keras",
+    "verdict": "PASS",
+    "seconds": 45.0,
+    "detail": {
+      "check": "fold_cnn_keras",
+      "bench": "lut_digits",
+      "model": "lut_digits.keras",
+      "n_samples": 256,
+      "optimize": false,
+      "factors": [
+        2,
+        4,
+        36
+      ],
+      "spatial": {
+        "exact_match_rate": 1.0,
+        "max_abs_err": 0.0,
+        "mean_abs_err": 0.0,
+        "argmax_agreement": 1.0
+      },
+      "per_factor": {
+        "2": {
+          "exact_match_rate": 1.0,
+          "max_abs_err": 0.0,
+          "mean_abs_err": 0.0,
+          "argmax_agreement": 1.0,
+          "fold_invariant": true
+        },
+        "4": {
+          "exact_match_rate": 1.0,
+          "max_abs_err": 0.0,
+          "mean_abs_err": 0.0,
+          "argmax_agreement": 1.0,
+          "fold_invariant": true
+        },
+        "36": {
+          "exact_match_rate": 1.0,
+          "max_abs_err": 0.0,
+          "mean_abs_err": 0.0,
+          "argmax_agreement": 1.0,
+          "fold_invariant": true
+        }
+      },
+      "gates": "bit-exact vs Keras AND fold-invariance",
+      "emitter": "optimisation.network_op.emit_folded_opnet (OpPlan)"
+    },
+    "log_tail": [
+      "running 1 check(s)  [heterograph=python  alkaid=ok]",
+      "",
+      "  fold_lut_keras         (heterograph) ...",
+      "  fold_lut_keras         PASS   PASS \u2014 /Users/Aru/Desktop/research/MSc26-Arunima-Singh-loom/bench/lut_digits/out",
+      "",
+      "== 1 passed, 0 failed, 0 skipped (1 total) ==  logs -> evaluation/results/"
+    ]
+  },
+  "synth": {
+    "lut4": 101569,
+    "ccu2c": 8906,
+    "comb_equiv": 119381,
+    "dsp": 903,
+    "ff": 1090,
+    "comb_pct_ecp5_85": 142.7,
+    "dsp_pct_ecp5_85": 578.8,
+    "emit_mode": "alkaid",
+    "top": "folded_opnet",
+    "segments": [
+      "g0s0",
+      "g1s0"
+    ],
+    "emit_seconds": 2.0,
+    "synth_seconds": 25621.7,
+    "metric_note": "comb-equiv = LUT4 + 2*CCU2C is the PRE-packing metric; packed TRELLIS_COMB is larger (see bench/fpga_fit.py)"
+  }
+}

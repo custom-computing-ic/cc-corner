@@ -1,0 +1,11 @@
+{
+  "check": "fold_neurons_p16 (bench verify_fold_neurons_tail)",
+  "config": "tiling (output-neuron tiled dense tail, real JEDI p16x16f weights)",
+  "n_samples": 32,
+  "tail_chain": "64 -> 64 -> 32 -> 16 -> 5",
+  "q_sets": {"folded": [1, 1, 1, 1], "mixed": [8, 8, 8, 5], "wide": [16, 16, 8, 5]},
+  "bit_exact_to_op_oracle": true,
+  "fold_invariant_across_Q": true,
+  "gold": "numpy op-graph oracle (fold.dense.chain_oracle)",
+  "exit": 0
+}
