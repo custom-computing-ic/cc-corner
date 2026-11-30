@@ -34,15 +34,13 @@ On macOS 15 or later, install [Conda](https://docs.conda.io/projects/conda/en/st
 and [Homebrew](https://brew.sh/) if needed, then run:
 
 ```bash
+brew install yosys sby z3
 conda env create -f environment-mac.yml
 conda activate rina-compiler-mac
-brew install yosys sby z3
-source ./setup-alkaid-mac.sh
 ```
 
-The setup script creates an isolated Alkaid worker environment to avoid an
-OpenMP library conflict. After activating the Conda environment, source the
-script again in each new terminal before running the compiler or tests.
+The environment uses the pthreads build of OpenBLAS to avoid an OpenMP library
+conflict in Alkaid worker subprocesses. The workers use the Conda Python.
 
 Before proceeding, check that the formal verification tools are available:
 

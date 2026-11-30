@@ -5,6 +5,7 @@ channels:
 dependencies:
   - python=3.12
   - ckiddo74::heterograph=2.1
+  - libopenblas=*=*pthreads*
   - pytest
   - verilator=5.032
   - pip
