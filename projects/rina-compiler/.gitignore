@@ -8,6 +8,7 @@ __pycache__/
 .tox/
 .nox/
 .venv/
+.venv-alkaid/
 venv/
 *.egg-info/
 build/
@@ -33,3 +34,6 @@ bench/**/out/*
 !bench/transformer_jsc/out/graph/
 !bench/transformer_jsc/out/graph_linformer/
 tests/fixtures/out/
+oss-cad-suite/
+.oss-cad-suite.*/
+oss-cad-suite-backup.*/

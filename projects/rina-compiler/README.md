@@ -6,20 +6,51 @@ repository is [MSc26-Arunima-Singh](https://github.com/custom-computing-ic/MSc26
 
 ## Installation
 
-From this directory, run:
+Run the commands below from this directory. Both environments install the
+compiler in editable mode, along with Verilator, TensorFlow, HGQ2, Alkaid,
+Graphite and Loom.
+
+### Linux / WSL2 (x86-64)
+
+Create and activate the Conda environment:
 
 ```bash
 conda env create -f environment.yml
 conda activate rina-compiler
 ```
 
+The environment also installs the `unic-cass` SymbiYosys and Yosys packages.
+The formal equivalence check requires Z3 as well; install it using your Linux
+distribution's package manager if it is not already available. For example, on
+Ubuntu or Ubuntu under WSL2:
 
-The environment installs Verilator, and the matching `unic-cass`
-SymbiYosys and Yosys packages through Conda, plus
-TensorFlow, HGQ2, Alkaid, Graphite and Loom through pip. It also installs this
- project in editable mode. The relative checkout paths in `environment.yml` 
-assume the current workspace layout and that environment creation is run 
-from this project directory. 
+```bash
+sudo apt install z3
+```
+
+### macOS (Apple Silicon)
+
+On macOS 15 or later, install [Conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html)
+and [Homebrew](https://brew.sh/) if needed, then run:
+
+```bash
+conda env create -f environment-mac.yml
+conda activate rina-compiler-mac
+brew install yosys sby z3
+source ./setup-alkaid-mac.sh
+```
+
+The setup script creates an isolated Alkaid worker environment to avoid an
+OpenMP library conflict. After activating the Conda environment, source the
+script again in each new terminal before running the compiler or tests.
+
+Before proceeding, check that the formal verification tools are available:
+
+```bash
+yosys -V
+sby --version
+z3 --version
+```
 
 Alkaid workers use the active Python environment by default. Set
 `RINA_ALKAID_PYTHON` before starting Python to use a different interpreter

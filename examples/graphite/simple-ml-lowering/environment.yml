@@ -4,12 +4,12 @@ channels:
   - ckiddo74
 dependencies:
   - python=3.12
-  - ckiddo74::heterograph=2.0
+  - ckiddo74::heterograph==2.1
   - graphviz
   - python-graphviz
   - pytest
   - pip
   - pip:
       - tensorflow==2.21.0
-      - loom-workflow==0.9.0
-      - graphite-ir==0.2.0
+      - loom-workflow==0.9.1
+      - graphite-ir==0.2.1
